@@ -10,17 +10,17 @@
 </p>
 
 <p align="center">
-    <a href="https://github.com/nathan-abela/Done-With-It/commits/master">
-        <img src="https://img.shields.io/github/last-commit/nathan-abela/Done-With-It" alt="Last Commit Shield Badge"/>
+    <a href="https://github.com/jamesbayon/done-with-it-detox/commits/master">
+        <img src="https://img.shields.io/github/last-commit/jamesbayon/done-with-it-detox" alt="Last Commit Shield Badge"/>
     </a>
-    <a href="https://github.com/nathan-abela/Done-With-It/archive/master.zip">
-        <img src="https://img.shields.io/github/repo-size/nathan-abela/Done-With-It" alt="Repository Size Shield Badge"/>
+    <a href="https://github.com/jamesbayon/done-with-it-detox/archive/master.zip">
+        <img src="https://img.shields.io/github/repo-size/jamesbayon/done-with-it-detox" alt="Repository Size Shield Badge"/>
     </a>
     <a href="https://www.npmjs.com/package/npm">
         <img src="https://img.shields.io/npm/v/npm" alt="NPM Shield Badge"/>
     </a>
-    <a href="https://github.com/nathan-abela/Done-With-It/stargazers">
-        <img src="https://img.shields.io/github/stars/nathan-abela/Done-With-It?style=social" alt="Done With It Stars" >
+    <a href="https://github.com/jamesbayon/done-with-it-detox/stargazers">
+        <img src="https://img.shields.io/github/stars/jamesbayon/done-with-it-detox?style=social" alt="Done With It Stars" >
     </a>
 </p>
 
@@ -31,6 +31,41 @@
 <p align="center">
     Done With It offers free user to user classifieds listings. <strong>Buy</strong> and <strong>Sell</strong>!
 </p>
+
+> **About this fork:** this is a fork of [nathan-abela/Done-With-It](https://github.com/nathan-abela/Done-With-It). It adds the local setup tweaks needed to get the (circa-2020, Expo SDK 37) project running on a current machine — pinned Node 16 and a real LAN IP. See the **[Local Setup](#local-setup)** section below and **[SETUP_NOTES.md](SETUP_NOTES.md)** for the full walkthrough, including the problems hit along the way and how each was fixed.
+
+## Local Setup
+
+This older codebase (Expo SDK 37, ~2020) needs **Node 16** and a real **LAN IP**
+to run today. Both folders carry a `.nvmrc` pinning Node 16.
+
+```bash
+# Backend (terminal 1)
+cd backend
+nvm use            # Node 16, from .nvmrc
+npm install
+npm run dev        # API on http://localhost:9000
+
+# App (terminal 2)
+cd app
+nvm use            # Node 16, from .nvmrc
+npm install
+npm start          # Expo dev server — press "a" for Android
+```
+
+**Before running, set your machine's LAN IPv4 address** (not `localhost` — a
+device/emulator can't reach the host via `localhost`):
+
+- `app/app/config/settings.js` → `apiUrl` (dev/staging/prod), e.g. `http://192.168.11.8:9000/api`
+- `backend/config/development.json` → `assetsBaseUrl`, e.g. `http://192.168.11.8:9000/assets/`
+
+Find your IP with `ipconfig getifaddr en0` (macOS) or `ipconfig` (Windows).
+
+**Common gotchas** (full details in [SETUP_NOTES.md](SETUP_NOTES.md)):
+
+- `ERR_OSSL_EVP_UNSUPPORTED` on Expo start → you're on Node 17+; run `nvm use` for Node 16.
+- `Unable to find expo in this project` → run Expo from `app/`, not `backend/`.
+- `adb` / emulator errors → set `ANDROID_HOME` and reset adb (`adb kill-server && adb start-server`).
 
 ## Running the Application
 
